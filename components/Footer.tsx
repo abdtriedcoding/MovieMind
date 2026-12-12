@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FilmMark, GithubIcon, LinkedinIcon, XSocialIcon } from "./Icons";
+import { FilmMark, GithubIcon, LinkedinIcon } from "./Icons";
 
 const socialLinkClass =
   "inline-flex h-9 w-9 items-center justify-center rounded-full text-taupe transition-colors hover:text-claret focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-claret dark:text-sand dark:hover:text-brass-bright dark:focus-visible:outline-brass-bright";
@@ -24,12 +24,12 @@ export function Footer() {
         <p className="text-center text-sm text-taupe dark:text-sand">
           © {year} MovieMind · Made by{" "}
           <a
-            href="https://twitter.com/Sidddabdullah"
+            href="https://github.com/abdtriedcoding"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-ink hover:text-claret hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-claret dark:text-ivory dark:hover:text-brass-bright dark:focus-visible:outline-brass-bright"
           >
-            @Abdullah
+            @abdtriedcoding
           </a>
         </p>
 
@@ -49,16 +49,7 @@ export function Footer() {
             <GithubIcon className="h-5 w-5" />
           </a>
           <a
-            href="https://twitter.com/Sidddabdullah"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Abdullah on X (Twitter)"
-            className={socialLinkClass}
-          >
-            <XSocialIcon className="h-4 w-4" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/abdullah-siddiqui-b05552262"
+            href="https://www.linkedin.com/in/abdullahsidd"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Abdullah Siddiqui on LinkedIn"
