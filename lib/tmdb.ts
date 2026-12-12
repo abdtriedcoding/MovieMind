@@ -50,7 +50,11 @@ async function fetchTmdb(
   path: string,
   params: Record<string, string>,
 ): Promise<Movie[] | null> {
-  const apiKey = process.env.TMDB_API_KEY;
+  // TMDB_API_KEY is the primary name. NEXT_PUBLIC_API_KEY is accepted as a
+  // server-side fallback so an existing Vercel project that still carries the
+  // original app's variable works on redeploy without dashboard changes;
+  // the rebuilt app itself never sends any key to the browser.
+  const apiKey = process.env.TMDB_API_KEY || process.env.NEXT_PUBLIC_API_KEY;
   const token = process.env.TMDB_ACCESS_TOKEN;
   if (!apiKey && !token) return null;
 
