@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Fraunces } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import { Header } from "@/components/Header";
@@ -6,6 +7,19 @@ import { Footer } from "@/components/Footer";
 import { FavouritesProvider } from "@/lib/favourites";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 import "./globals.css";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  style: ["normal", "italic"],
+  weight: ["500", "600", "700"],
+});
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  weight: ["400", "500", "600", "700"],
+});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://movie-mind.vercel.app";
 const DESCRIPTION =
@@ -35,6 +49,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fdfaf4" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d0d12" },
+  ],
+};
+
 // Runs before first paint so the stored/OS theme applies without a flash.
 const themeInitScript = `
 try {
@@ -46,7 +67,11 @@ try {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${fraunces.variable} ${archivo.variable}`}
+    >
       <body className="flex min-h-dvh flex-col font-sans">
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}

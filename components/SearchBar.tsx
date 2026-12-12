@@ -17,27 +17,27 @@ export function SearchBar({ initialQuery = "" }: SearchBarProps) {
       role="search"
       action="/"
       method="get"
-      className="flex w-full max-w-md items-center gap-2"
+      className="flex w-full max-w-md items-end gap-3"
     >
-      <label htmlFor="movie-search" className="sr-only">
-        Search movies
-      </label>
-      <div className="relative flex-1">
-        <SearchIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+      <div className="relative flex-1 border-b-2 border-ink/25 transition-colors focus-within:border-claret dark:border-ivory/30 dark:focus-within:border-brass">
+        <label htmlFor="movie-search" className="sr-only">
+          Search movies
+        </label>
+        <SearchIcon className="pointer-events-none absolute bottom-3 left-0.5 h-4.5 w-4.5 text-taupe dark:text-sand" />
         <input
           id="movie-search"
           name="q"
           type="search"
           defaultValue={initialQuery}
-          placeholder="Search movies, e.g. Dune"
+          placeholder="Find a film…"
           autoComplete="off"
-          className="h-11 w-full rounded-full border border-zinc-300 bg-white pr-9 pl-9 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/25 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-blue-400"
+          className="h-11 w-full bg-transparent pr-8 pl-7 font-display text-[17px] text-ink italic placeholder:text-taupe focus:outline-none dark:text-ivory dark:placeholder:text-sand/70"
         />
         {searching && (
           <Link
             href="/"
             aria-label="Clear search input"
-            className="absolute top-1/2 right-2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 focus-visible:outline-2 focus-visible:outline-blue-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            className="absolute right-0 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-full text-taupe transition-colors hover:text-claret focus-visible:outline-2 focus-visible:outline-claret dark:text-sand dark:hover:text-brass-bright dark:focus-visible:outline-brass-bright"
           >
             <XMarkIcon className="h-4 w-4" />
           </Link>
@@ -45,7 +45,7 @@ export function SearchBar({ initialQuery = "" }: SearchBarProps) {
       </div>
       <button
         type="submit"
-        className="h-11 shrink-0 rounded-full bg-blue-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        className="h-11 shrink-0 bg-claret px-5 text-sm font-bold text-ivory transition-colors hover:bg-claret-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-claret dark:bg-brass dark:text-velvet dark:hover:bg-brass-bright dark:focus-visible:outline-brass-bright"
       >
         Search
       </button>

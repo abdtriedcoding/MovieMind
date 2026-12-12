@@ -7,7 +7,6 @@ import { Hero } from "./Hero";
 import { MovieCard } from "./MovieCard";
 import { MovieDetailDialog } from "./MovieDetailDialog";
 import { SearchBar } from "./SearchBar";
-import { SearchIcon } from "./Icons";
 
 interface CatalogProps {
   movies: Movie[];
@@ -30,21 +29,23 @@ export function Catalog({ movies, source, categoryTitle, categorySlug, query }: 
     <>
       {!isSearching && featured && <Hero movie={featured} onSelect={setSelected} />}
 
-      <section aria-labelledby="catalogue-heading" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <section aria-labelledby="catalogue-heading" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
           <div>
-            <h2 id="catalogue-heading" className="text-2xl font-bold tracking-tight">
+            <h2 id="catalogue-heading" className="font-display text-4xl font-semibold tracking-tight">
               {heading}
             </h2>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-              {movies.length === 0
-                ? "No titles to show"
-                : `${movies.length} ${movies.length === 1 ? "title" : "titles"}`}
-              {categorySlug && !isSearching
-                ? source === "tmdb"
-                  ? " · updated from TMDB regularly"
-                  : " · built-in catalogue"
-                : null}
+            <p className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[15px] text-taupe dark:text-sand">
+              <span>
+                {movies.length === 0
+                  ? "No titles to show"
+                  : `${movies.length} ${movies.length === 1 ? "title" : "titles"}`}
+              </span>
+              {categorySlug && !isSearching && (
+                <span className="font-display text-claret italic dark:text-brass-bright">
+                  {source === "tmdb" ? "Live from TMDB" : "From the built-in catalogue"}
+                </span>
+              )}
             </p>
           </div>
           <SearchBar initialQuery={query} />
@@ -54,7 +55,7 @@ export function Catalog({ movies, source, categoryTitle, categorySlug, query }: 
           <p
             data-testid="data-source-note"
             role="note"
-            className="mt-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200"
+            className="mt-6 border-l-4 border-brass bg-linen px-4 py-3 text-sm leading-relaxed text-ink dark:bg-curtain/40 dark:text-ivory"
           >
             Live TMDB data is unavailable right now (no API key configured, or
             the API could not be reached), so you are browsing MovieMind&apos;s
@@ -65,10 +66,9 @@ export function Catalog({ movies, source, categoryTitle, categorySlug, query }: 
         )}
 
         {movies.length === 0 ? (
-          <div className="mt-10 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-zinc-300 px-6 py-16 text-center dark:border-zinc-700">
-            <SearchIcon className="h-10 w-10 text-zinc-300 dark:text-zinc-600" />
-            <p className="text-lg font-semibold">No movies found</p>
-            <p className="max-w-md text-sm text-zinc-500 dark:text-zinc-400">
+          <div className="mt-10 flex flex-col items-center gap-3 border border-dashed border-taupe/50 px-6 py-16 text-center dark:border-sand/40">
+            <p className="font-display text-2xl font-semibold">No movies found</p>
+            <p className="max-w-md text-[15px] leading-relaxed text-taupe dark:text-sand">
               {isSearching
                 ? `Nothing matched "${query.trim()}". Check the spelling, or try a shorter title — for example "Dune" or "Odyssey".`
                 : "This category has no titles right now. Try another category above."}
@@ -76,21 +76,21 @@ export function Catalog({ movies, source, categoryTitle, categorySlug, query }: 
             {isSearching ? (
               <Link
                 href="/"
-                className="mt-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="mt-2 bg-claret px-5 py-2.5 text-sm font-bold text-ivory transition-colors hover:bg-claret-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-claret dark:bg-brass dark:text-velvet dark:hover:bg-brass-bright dark:focus-visible:outline-brass-bright"
               >
                 Clear search
               </Link>
             ) : (
               <Link
                 href="/?category=trending"
-                className="mt-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="mt-2 bg-claret px-5 py-2.5 text-sm font-bold text-ivory transition-colors hover:bg-claret-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-claret dark:bg-brass dark:text-velvet dark:hover:bg-brass-bright dark:focus-visible:outline-brass-bright"
               >
                 Browse trending
               </Link>
             )}
           </div>
         ) : (
-          <ul className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+          <ul className="mt-9 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {movies.map((movie) => (
               <li key={`${movie.mediaType}-${movie.id}`}>
                 <MovieCard movie={movie} onSelect={setSelected} />

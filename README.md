@@ -44,6 +44,13 @@ Same viewports, same machine, production build, still **no TMDB key** — but no
 a real built-in catalogue (clearly labelled in the UI) instead of blanks, with a working hero,
 search, detail dialog, favourites, and theme toggle.
 
+The current theme is a second, owner-requested design pass (2026-12-12) by
+`opencode/muse-ember-1.1-free`: a **grand-theatre playbill** identity — claret velvet and brass
+trim in dark mode, gallery paper and ink in light mode, Fraunces serif display type with Archivo
+for interface text, sharp poster frames, and a framed full-bleed hero. It replaced the first
+rebuild's generic zinc-and-blue SaaS styling; functionality and the test suite are unchanged
+(18/18 Playwright runs still pass).
+
 | Desktop (1440×900) | Mobile (390×844) |
 | --- | --- |
 | ![Rebuilt MovieMind on desktop](docs/after-desktop.png) | ![Rebuilt MovieMind on mobile](docs/after-mobile.png) |

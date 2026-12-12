@@ -214,7 +214,7 @@ export function FavouritesProvider({ children }: { children: ReactNode }) {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-4 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white shadow-lg dark:bg-white dark:text-zinc-900"
+          className="fixed bottom-4 left-1/2 z-[70] -translate-x-1/2 border-l-4 border-brass bg-ink px-4 py-2.5 text-sm font-semibold text-ivory shadow-lg dark:bg-brass dark:text-velvet"
         >
           {toast}
         </div>

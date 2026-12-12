@@ -2,10 +2,32 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Grand-theatre playbill palette.
+ * Light: gallery paper, warm ink, claret accents.
+ * Dark: velvet curtain browns, ivory text, brass trim.
+ */
 @theme {
-  --font-sans:
-    ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
-    Arial, sans-serif;
+  --color-paper: #fdfaf4;
+  --color-linen: #f4ecdc;
+  --color-ink: #221419;
+  --color-taupe: #6e5d4f;
+  --color-line: #e3d5bd;
+
+  --color-velvet: #1d0d12;
+  --color-rosewood: #2b1219;
+  --color-curtain: #521222;
+  --color-claret: #8a1424;
+  --color-claret-deep: #5c0d1a;
+  --color-brass: #c9a24b;
+  --color-brass-bright: #e8c87e;
+  --color-ivory: #f7efe3;
+  --color-sand: #cbb59a;
+  --color-line-dark: #45242f;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-archivo), ui-sans-system, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 @utility scrollbar-hide {
@@ -21,13 +43,28 @@ html {
 }
 
 body {
-  @apply bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  @apply bg-paper font-sans text-ink antialiased dark:bg-velvet dark:text-ivory;
 }
 
 /* Native <dialog> chrome used by the detail modal and favourites drawer. */
 dialog::backdrop {
-  background: rgb(0 0 0 / 0.65);
-  backdrop-filter: blur(2px);
+  background: rgb(20 4 8 / 0.72);
+  backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+  animation: dialog-in 180ms ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
