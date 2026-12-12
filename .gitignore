@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -7,6 +5,10 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+/blob-report/
+playwright/.cache/
 
 # next.js
 /.next/
@@ -25,7 +27,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# local env files
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local env files (keep .env.example committed)
+.env
 .env*.local
 
 # vercel
